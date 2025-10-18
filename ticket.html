@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Price Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 350px;
+      transition: 0.3s;
+      transform: scale(1);
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    select,
+    input,
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    input {
+      text-align: center;
+    }
+
+    button {
+      background: rebeccapurple;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background:red;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #444;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Ticket Price Calculator</h2>
+    <select id="type">
+      <option value="">-- Select Type --</option>
+      <option value="child">North</option>
+      <option value="adult">South</option>
+      <option value="female">East</option>
+      <option value="female">West</option>
+    </select>
+    <input type="number" id="qty" placeholder="Number of tickets" min="1" max="20">
+    <button onclick="calc()">Get Total Price</button>
+    <div class="result" id="res"></div>
+  </div>
+
+  <script>
+    function calc() {
+      const type = document.getElementById('type').value;
+      const qty = parseInt(document.getElementById('qty').value);
+      const res = document.getElementById('res');
+      const prices = { child: 5, adult: 10, female: 8 };
+
+      if (!type) return res.textContent = "Select a ticket type!";
+      if (!qty || qty < 1) return res.textContent = "Enter valid ticket quantity!";
+
+      const total = prices[type] * qty;
+      res.textContent = `${type.charAt(0).toUpperCase() + type.slice(1)} Ticket x ${qty} = $${total}`;
+    }
+  </script>
+</body>
+
+</html>
